@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robotics recruiting · Compensation benchmarks</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f4f5f0;
+    --white: #fff;
+    --ink: #142b28;
+    --muted: #51625e;
+    --line: #d9e1da;
+    --forest: #133c36;
+    --link: #206455;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 1300px; margin: 0 auto; padding: 16px 18px 22px; }
+  header {
+    display: grid;
+    gap: 4px;
+    padding: 12px 16px;
+    border-radius: 11px 11px 0 0;
+    background: var(--forest);
+    color: var(--white);
+  }
+  h1 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -.045em;
+  }
+  header p { margin: 0; color: #e2ebe6; font-size: .84rem; }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  col.country { width: 13%; }
+  col.lab { width: 17%; }
+  col.pay { width: 11%; }
+  th.pay, td.pay { text-align: right; }
+  .table-scroll { overflow-x: auto; }
+  th, td { padding: 5px 12px; text-align: left; vertical-align: top; }
+  thead th { background: #e6ede3; font-size: .88rem; }
+  tbody th, tbody td { border-top: 1px solid var(--line); }
+  tbody th { font-size: .95rem; }
+  tbody + tbody { border-top: 1px solid #bcc9be; }
+  tbody:nth-of-type(even) { background: #fafbf8; }
+  tbody.yerevann { background: #eef3df; }
+  tbody tr + tr td { border-top-color: #e8ede7; }
+  .venue { font-weight: 720; }
+  .description { color: var(--muted); }
+  .salary {
+    white-space: nowrap;
+    font-weight: 760;
+    font-variant-numeric: tabular-nums;
+  }
+  a { color: var(--link); text-underline-offset: .19em; }
+  a:hover { color: var(--ink); }
+  a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+  .sources, .note, footer { color: var(--muted); font-size: .82rem; }
+  .sources::before, .note::before { content: " · "; }
+  .empty { color: var(--muted); }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  footer { padding-top: 7px; }
+  footer p { max-width: 92ch; margin: 0; }
+  @media (max-width: 640px) {
+    main { padding: 8px 6px 14px; }
+    body { font-size: 12px; }
+    header { padding: 10px; }
+    table { min-width: 660px; }
+    col.country { width: 12%; }
+    th, td { padding: 5px 5px; overflow-wrap: anywhere; }
+    tbody th, thead th, .venue { font-size: .81rem; overflow-wrap: anywhere; }
+    .salary { font-size: .75rem; }
+    .description, .sources, .note { font-size: .75rem; }
+  }
+  @media print {
+    main { max-width: none; padding: 0; }
+    header { color: var(--ink); background: none; padding: 0 0 14px; }
+    header p { color: var(--ink); }
+    h1 { font-size: 26pt; max-width: none; }
+    th, td { padding: 7px 10px; }
+    tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Robotics compensation</h1>
+    <p>Annual pay in USD · Current and recent calls · December 2026</p>
+  </header>
+  <div class="table-scroll" role="region" aria-label="Robotics compensation table" tabindex="0">
+  <table>
+    <caption class="sr-only">Postdoc and lab positions with annual compensation in US dollars</caption>
+    <colgroup><col class="country"><col class="lab"><col><col class="pay"><col><col class="pay"></colgroup>
+    <thead>
+      <tr>
+        <th scope="col">Country</th>
+        <th scope="col">Lab</th>
+        <th scope="col">Postdoc position</th>
+        <th scope="col" class="pay" aria-label="Postdoc price in USD">Price</th>
+        <th scope="col">Lab position</th>
+        <th scope="col" class="pay" aria-label="Lab position price in USD">Price</th>
+      </tr>
+    </thead>
+    <tbody class="yerevann">
+      <tr>
+        <th scope="rowgroup" rowspan="1">Armenia</th>
+        <th scope="row" class="venue">YerevaNN / YSU</th>
+        <td><span class="description">Full-time postdoc · salary target</span></td>
+        <td class="pay"><a class="salary" href="https://yerevann.com/join/">$40–70k</a></td>
+        <td><span class="description">Found an independent research group</span> <span class="sources"><a href="https://yerevann.com/join/">Postdoc and PhD funding</a></span></td>
+        <td class="pay"><span class="empty">In development</span></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="2">United Kingdom</th>
+        <th scope="row" class="venue">Imperial College London</th>
+        <td><span class="description">Distributed AI for assistive robotics</span> <span class="sources"><a href="https://www.jobs.ac.uk/job/DTV748/research-associate-in-distributed-artificial-intelligence-for-assistive-robotics">Job posting</a></span></td>
+        <td class="pay"><a class="salary" href="https://publicsectorjobs-london-aqb6fzgwdsbehpes.westus3-01.azurewebsites.net/Jobs/Details/15696" title="£50,733–59,484 per year at source">$66–77k</a></td>
+        <td></td>
+        <td class="pay"></td>
+      </tr>
+      <tr>
+        <th scope="row" class="venue">University of Oxford</th>
+        <td><span class="description">Shape-morphing quadruped robots</span></td>
+        <td class="pay"><a class="salary" href="https://www.jobs.ac.uk/job/DTQ526/postdoctoral-research-assistant-in-shape-morphing-quadruped-robots" title="£40,178–48,700 per year at source">$52–63k</a></td>
+        <td></td>
+        <td class="pay"></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="1">Germany</th>
+        <th scope="row" class="venue">TUM / NEURA Robotics</th>
+        <td><span class="description">TUM RoboGym · humanoid learning and sim-to-real</span> <span class="note">TV-L E13, steps 3–4</span> <span class="sources"><a href="https://tum-aries-lab.github.io/Job-Posting-IBRS/">Job posting</a></span></td>
+        <td class="pay"><a class="salary" href="https://www.hamburg.de/resource/blob/1176604/a351a21d5b66075c9a4dfd0e9ef24a1f/mbl-07-2026-data.pdf#page=4" title="€64,403–70,483 per year at source">$70–76k</a></td>
+        <td></td>
+        <td class="pay"></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="1">Switzerland</th>
+        <th scope="row" class="venue">ETH Zurich</th>
+        <td><span class="description">RobotX · Legged locomotion and manipulation</span> <span class="note">2026 scale, years 1–3</span> <span class="sources"><a href="https://production.academicpositions.com/ad/eth-zurich/2026/robotx-postdoctoral-fellowship/253809">Fellowship call</a></span></td>
+        <td class="pay"><a class="salary" href="https://ethz.ch/en/die-eth-zuerich/working-teaching-and-research/welcome-center/employment-contract-and-salary/salary.html" title="CHF 92,500–101,900 per year at source">$108–119k</a></td>
+        <td><span class="description">Tenure-track · robot learning</span> <span class="note">2026 rank scale</span> <span class="sources"><a href="https://ethz.ch/en/the-eth-zurich/working-teaching-and-research/faculty/faculty-affairs/ausgeschriebene-professuren/ingenieurwissenschaften/APTT_Robotic_Systems.html">Faculty call</a></span></td>
+        <td class="pay"><a class="salary" href="https://www.epfl.ch/campus/services/people-experience/wp-content/uploads/2026/01/Salary-scales-for-the-ETH-Domain_2026_E.pdf#page=2" title="CHF 161,458–233,230 per year at source">$188–271k</a></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="1">France</th>
+        <th scope="row" class="venue">Inria Bordeaux</th>
+        <td><span class="description">Exoskeleton design, modeling and control</span></td>
+        <td class="pay"><a class="salary" href="https://recrutement.inria.fr/public/classic/en/offres/2026-10691" title="€35,124 per year at source">$38k</a></td>
+        <td></td>
+        <td class="pay"></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="3">Canada</th>
+        <th scope="row" class="venue">University of Calgary</th>
+        <td></td>
+        <td class="pay"></td>
+        <td><span class="description">Tenure-track · controls and robotics</span> <span class="note">2027 rank scale</span> <span class="sources"><a href="https://careers.ucalgary.ca/jobs/18558738-assistant-professor-in-controls-and-robotics">Faculty call</a></span></td>
+        <td class="pay"><a class="salary" href="https://www.ucalgary.ca/hr/sites/default/files/teams/239/salary-scales-and-increments-continuing-contingent-and-limitedterm.pdf#page=1" title="C$91,880–128,603 per year at source">$64–90k</a></td>
+      </tr>
+      <tr>
+        <th scope="row" class="venue">McGill University</th>
+        <td><a href="https://www.owlindex.com/service-explorer/postdoc-explorer/details/d324271f-448d-4dcc-ae58-eced80e6cb8d/">Learning for humanoid robots</a></td>
+        <td class="pay"><span class="empty">Undisclosed</span></td>
+        <td></td>
+        <td class="pay"></td>
+      </tr>
+      <tr>
+        <th scope="row" class="venue">University of Alberta</th>
+        <td></td>
+        <td class="pay"></td>
+        <td><a href="https://iaejup.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/UOA-Careers/job/4710">Assistant / associate professor · mechatronics and robotics</a></td>
+        <td class="pay"><span class="empty">Undisclosed</span></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="1">United Arab Emirates</th>
+        <th scope="row" class="venue">MBZUAI</th>
+        <td><span class="description">Xingxing Zuo’s lab · Humanoids, manipulation and robot learning</span></td>
+        <td class="pay"><a class="salary" href="https://xingxingzuo.github.io/assets/pdf/hiring2026_En_pds.pdf#page=1">$88–100k</a></td>
+        <td><span class="description">Assistant / associate professor</span> <span class="sources"><a href="https://careers.mbzuai.ac.ae/faculty/">Other robotics faculty calls</a></span> <span class="sources"><a href="https://apply.interfolio.com/195184">Embodied perception faculty call</a></span></td>
+        <td class="pay"><span class="empty">Undisclosed</span></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="4">Singapore</th>
+        <th scope="row" class="venue">NUS Mechanical Engineering</th>
+        <td><span class="description">Robotics / mechatronics</span> <span class="sources"><a href="https://careers.nus.edu.sg/job/Research-Fellow-%28RoboticsMechatronics%29/31141-en_GB/">NUS job posting</a></span></td>
+        <td class="pay"><a class="salary" href="https://jobrise.io/en/jobs/listing/mcf-d7ec0f050da4102634b1daa27e6e74ea/" title="S$66,000–72,000 per year at source">$51–56k</a></td>
+        <td></td>
+        <td class="pay"></td>
+      </tr>
+      <tr>
+        <th scope="row" class="venue">NUS Mechanical Engineering</th>
+        <td><span class="description">Controls</span></td>
+        <td class="pay"><a class="salary" href="https://ideaslab.io/openings/2025_NUS_RF_Occupant_Centric_Controls.pdf#page=1" title="S$72,000–90,000 per year at source">$56–69k</a></td>
+        <td></td>
+        <td class="pay"></td>
+      </tr>
+      <tr>
+        <th scope="row" class="venue">NUS Electrical and Computer Engineering</th>
+        <td></td>
+        <td class="pay"></td>
+        <td><span class="description">Tenure-track · ML / AI</span> <span class="sources"><a href="https://careers.nus.edu.sg/job/Assistant-Professor-%28ECE%29/32754-en_GB/">NUS job posting</a></span></td>
+        <td class="pay"><a class="salary" href="https://www.foundit.sg/job/assistant-professor-ece-national-university-of-singapore-singapore-52025490" title="S$132,000–228,000 per year at source">$102–176k</a></td>
+      </tr>
+      <tr>
+        <th scope="row" class="venue">NUS Presidential Young Professorship</th>
+        <td></td>
+        <td class="pay"></td>
+        <td><span class="description">Tenure-track · PhD scholarships</span> <span class="note">Research funding</span> <span class="sources"><a href="https://www.nus.edu.sg/careers/wp-content/uploads/2025/11/NUS-Presidential-Young-Professorship-STEM22.pdf#page=1" title="Up to S$1.25M startup + S$250k strategic-hire funding">Up to $964k startup + $193k strategic-hire funding</a></span></td>
+        <td class="pay"><span class="empty">Undisclosed</span></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="1">Austria</th>
+        <th scope="row" class="venue">TU Wien · Autonomous Systems</th>
+        <td><a href="https://www.tuwien.at/etit/ict/asl/dem-team-beitreten/offene-stellen">Embodiment-agnostic humanoid loco-manipulation</a></td>
+        <td class="pay"><span class="empty">Undisclosed</span></td>
+        <td></td>
+        <td class="pay"></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="2">Belgium</th>
+        <th scope="row" class="venue">KU Leuven</th>
+        <td><a href="https://www.kuleuven.be/personeel/jobsite/jobs/60793485?lang=en">Sample-efficient robot manipulation learning</a></td>
+        <td class="pay"><span class="empty">Undisclosed</span></td>
+        <td></td>
+        <td class="pay"></td>
+      </tr>
+      <tr>
+        <th scope="row" class="venue">Université libre de Bruxelles</th>
+        <td></td>
+        <td class="pay"></td>
+        <td><a href="https://cwfront.ulb.ac.be/vacacad/vacancies/download/21111#page=1">Faculty · machine learning and autonomous robotics</a></td>
+        <td class="pay"><span class="empty">Undisclosed</span></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="1">Czechia</th>
+        <th scope="row" class="venue">Czech Technical University in Prague</th>
+        <td></td>
+        <td class="pay"></td>
+        <td><a href="https://fel.cvut.cz/en/faculty/careers/83400-assistant-professor-s-in-the-field-of-informatics-and-robotics">Assistant professor · informatics and robotics</a></td>
+        <td class="pay"><span class="empty">Undisclosed</span></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="1">Finland</th>
+        <th scope="row" class="venue">Aalto University · Intelligent Robotics</th>
+        <td><a href="https://www.aalto.fi/en/open-positions/postdoctoral-positions-intelligent-robotics-house-of-ai">Robot learning for manipulation · recent call</a></td>
+        <td class="pay"><span class="empty">Undisclosed</span></td>
+        <td></td>
+        <td class="pay"></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="1">India</th>
+        <th scope="row" class="venue">IIT Mandi · CAIR</th>
+        <td></td>
+        <td class="pay"></td>
+        <td><a href="https://iitmandi.ac.in/recruitments/teaching">Assistant professor · artificial intelligence and robotics</a></td>
+        <td class="pay"><span class="empty">Undisclosed</span></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="1">Italy</th>
+        <th scope="row" class="venue">AI4I · MIRA Laboratory</th>
+        <td><a href="https://ai4i.it/two-postdoctoral-positions-in-robot-learning-and-embodied-ai/">Robot learning and embodied AI · recent call</a></td>
+        <td class="pay"><span class="empty">Undisclosed</span></td>
+        <td></td>
+        <td class="pay"></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="1">Japan</th>
+        <th scope="row" class="venue">RIKEN · Robot Learning Team</th>
+        <td>Robot learning · published hiring minimum including work allowance</td>
+        <td class="pay"><a class="salary" href="https://www.riken.jp/en/careers/researchers/20260609_1/index.html" title="JPY 382,610 per month or more, including work allowance">$28k+</a></td>
+        <td></td>
+        <td class="pay"></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="1">Lebanon</th>
+        <th scope="row" class="venue">American University of Beirut</th>
+        <td></td>
+        <td class="pay"></td>
+        <td><a href="https://www.aub.edu/msfea/Pages/AcademicPositions.aspx">Tenure-track assistant professor · mechatronics and robotic systems</a></td>
+        <td class="pay"><span class="empty">Undisclosed</span></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="1">Netherlands</th>
+        <th scope="row" class="venue">University of Twente</th>
+        <td>Robotic instruments for minimally invasive surgery · adjacent benchmark</td>
+        <td class="pay"><a class="salary" href="https://phdfinder.com/2026/11/25/netherlands-postdoc-position-in-robotics-at-university-of-twente/" title="EUR 4,422–5,760 per month base">$57–75k</a></td>
+        <td></td>
+        <td class="pay"></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="1">South Korea</th>
+        <th scope="row" class="venue">KAIST · RIRO Lab</th>
+        <td>Robot learning and humanoids · InnoCORE fellowship</td>
+        <td class="pay"><a class="salary" href="https://rirolab.kaist.ac.kr/position/postdoc/" title="Approximately KRW 90 million per year">$68k</a></td>
+        <td></td>
+        <td class="pay"></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="1">Spain</th>
+        <th scope="row" class="venue">IRI · CSIC / UPC</th>
+        <td><a href="https://www.urus.upc.es/jobs/154">Robot learning for deformable-object manipulation</a></td>
+        <td class="pay"><span class="empty">Undisclosed</span></td>
+        <td></td>
+        <td class="pay"></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="1">Sweden</th>
+        <th scope="row" class="venue">KTH Royal Institute of Technology</th>
+        <td><a href="https://kth.varbi.com/en/what:job/jobID:988874">Generative AI for humanoid assistive robots · recent call</a></td>
+        <td class="pay"><span class="empty">Undisclosed</span></td>
+        <td></td>
+        <td class="pay"></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="1">Australia</th>
+        <th scope="row" class="venue">University of Sydney · ACFR</th>
+        <td>Autonomous underwater navigation · recent adjacent benchmark</td>
+        <td class="pay"><a class="salary" href="https://usyd.wd105.myworkdayjobs.com/en-US/USYD_EXTERNAL_CAREER_SITE/job/Postdoctoral-Research-Associate-Fellow_0153906-1" title="A$117,936–137,500 base per year, plus superannuation">$77–90k</a></td>
+        <td></td>
+        <td class="pay"></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="1">Brazil</th>
+        <th scope="row" class="venue">University of São Paulo · POLI-USP</th>
+        <td>Bipedal stability and sensory feedback for assistive devices</td>
+        <td class="pay"><a class="salary" href="https://oportunidades.fapesp.br/centro-de-tecnologias-assistivas-para-as-atividades-da-vida-diaria-ctecvida/10084/" title="FAPESP fellowship stipend of R$12,570 per month">$26k</a></td>
+        <td></td>
+        <td class="pay"></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th scope="rowgroup" rowspan="1">Denmark</th>
+        <th scope="row" class="venue">DTU Electro</th>
+        <td><a href="https://efzu.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/8620/">Neuromorphic control for soft robotics · recent call</a></td>
+        <td class="pay"><span class="empty">Undisclosed</span></td>
+        <td></td>
+        <td class="pay"></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <footer>
+    <p>Gross annual pay. Converted amounts are approximate and rounded to the nearest US$1,000 using <a href="https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261211.pdf#page=1">ECB rates from December 11, 2026</a>. Salary links show the original figures.</p>
+  </footer>
+</main>
+</body>
+</html>
