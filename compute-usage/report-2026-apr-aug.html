@@ -43,7 +43,7 @@ main{max-width:1220px;margin:-24px auto 60px;padding:0 24px;position:relative}.g
 </section>
 
 <section class="section card">
-  <div class="section-head"><div><h2>How long jobs wait in the queue before starting</h2><p>Daily average wait, separated by requested GPU count.</p></div></div>
+  <div class="section-head"><div><h2>How long jobs wait in the queue before starting</h2><p>Weekly average submit-to-start wait by requested GPU count. Weeks start on Monday in Yerevan, and each job counts in the week it started.</p></div></div>
   <div class="daily-chart-wrap" id="daily-wait-chart"></div>
   <div class="daily-tooltip" id="daily-wait-tooltip" role="status" aria-live="polite"></div>
   <div class="daily-legend" id="daily-wait-legend"></div>
@@ -110,25 +110,54 @@ document.getElementById('stats').innerHTML=[
 function renderMonthly(metric,target,capacity){const key=metric+'_hours';document.getElementById(target).innerHTML=DATA.months.map(m=>{const hours=(new Date(m.end)-new Date(m.start))/3_600_000,pct=m.totals[key]/capacityHours(m.start,m.end,metric==='gpu'?'gpus':'cpus')*100,barPct=Math.min(100,pct);return `<div class="axis-col"><div class="axis-plot"><div class="axis-caption" style="bottom:calc(${barPct}% + 6px)"><div class="axis-value">${fmt1.format(pct)}%</div><div class="axis-hours">${fmt.format(m.totals[key])} h</div></div><div class="axis-bar ${metric==='cpu'?'cpu':''}" title="${m.label}: ${fmt1.format(pct)}% of possible capacity · ${fmt.format(m.totals[key])} ${metric.toUpperCase()}-hours" data-pct="${barPct}" style="height:${barPct}%"></div></div><div class="axis-label">${m.label.slice(0,3)}${m.partial?'<span class="partial-dot" title="Partial month">*</span>':''}</div></div>`}).join('')}
 renderMonthly('gpu','monthly-gpu',62);renderMonthly('cpu','monthly-cpu',1792);
 
-function renderDailyWait(){
- const days=DATA.job_behavior.daily_wait.days,series=[{key:'cpu_only',label:'CPU-only jobs',color:'#0f766e'},{key:'gpu_1_7',label:'1–7 GPU jobs',color:'#2563eb'},{key:'gpu_8_plus',label:'8+ GPU jobs',color:'#d946ef'}],W=1200,H=350,L=64,R=20,T=22,B=44,plotW=W-L-R,plotH=H-T-B;
- const values=series.flatMap(s=>days.map(d=>d[s.key]).filter(v=>v!==null)),rawMax=Math.max(1,...values),maxDays=Math.max(1,Math.ceil(rawMax/24)),yMax=maxDays*24,x=i=>L+(days.length===1?0:i/(days.length-1)*plotW),y=v=>T+(1-v/yMax)*plotH;
- function pathFor(key){let path='',open=false;days.forEach((d,i)=>{const v=d[key];if(v===null){open=false;return}path+=`${open?' L':' M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`;open=true});return path}
+function groupWaitByWeek(days, cohorts) {
+ const date = day => new Date(day + 'T00:00:00Z');
+ const weeks = new Map();
+ for (const day of days) {
+  const monday = date(day.date);
+  monday.setUTCDate(monday.getUTCDate() - (monday.getUTCDay() + 6) % 7);
+  const key = monday.toISOString().slice(0, 10);
+  if (!weeks.has(key)) weeks.set(key, {date:key, first:day.date, last:day.date, sums:{}, counts:{}});
+  const week = weeks.get(key);
+  week.last = day.date;
+  for (const cohort of cohorts) {
+   const count = day[cohort + '_count'];
+   if (!count || day[cohort] === null) continue;
+   week.sums[cohort] = (week.sums[cohort] || 0) + day[cohort] * count;
+   week.counts[cohort] = (week.counts[cohort] || 0) + count;
+  }
+ }
+ return Array.from(weeks.values(), week => {
+  const row = {date:week.date, first:week.first, last:week.last};
+  for (const cohort of cohorts) {
+   const count = week.counts[cohort] || 0;
+   row[cohort] = count ? week.sums[cohort] / count : null;
+   row[cohort + '_count'] = count;
+  }
+  return row;
+ });
+}
+
+function renderWeeklyWait(){
+ const series=[{key:'cpu_only',label:'CPU-only jobs',color:'#0f766e'},{key:'gpu_1_7',label:'1–7 GPU jobs',color:'#2563eb'},{key:'gpu_8_plus',label:'8+ GPU jobs',color:'#d946ef'}],W=1200,H=350,L=64,R=20,T=22,B=44,plotW=W-L-R,plotH=H-T-B;
+ const weeks=groupWaitByWeek(DATA.job_behavior.daily_wait.days,series.map(item=>item.key));
+ const values=series.flatMap(s=>weeks.map(d=>d[s.key]).filter(v=>v!==null)),rawMax=Math.max(1,...values),maxDays=Math.max(1,Math.ceil(rawMax/24)),yMax=maxDays*24,x=i=>L+(weeks.length===1?0:i/(weeks.length-1)*plotW),y=v=>T+(1-v/yMax)*plotH;
+ function pathFor(key){let path='',open=false;weeks.forEach((d,i)=>{const v=d[key];if(v===null){open=false;return}path+=`${open?' L':' M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`;open=true});return path}
  const grid=Array.from({length:maxDays+1},(_,i)=>{const dayValue=maxDays-i,yy=T+i*plotH/maxDays,label=dayValue===0?'0':`${dayValue} d`;return `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#dfe6ef"/><text x="${L-9}" y="${yy+4}" text-anchor="end" font-size="11" fill="#60708c">${label}</text>`}).join('');
- const months=days.map((d,i)=>({d,i})).filter(({d,i})=>i===0||d.date.endsWith('-01')).map(({d,i})=>`<line x1="${x(i)}" y1="${H-B}" x2="${x(i)}" y2="${H-B+5}" stroke="#9aa8ba"/><text x="${x(i)}" y="${H-14}" text-anchor="middle" font-size="11" fill="#60708c">${new Date(d.date+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',timeZone:'UTC'})}</text>`).join('');
+ const months=weeks.map((d,i)=>({d,i})).filter(({d,i})=>i===0||d.first.slice(0,7)!==weeks[i-1].first.slice(0,7)).map(({d,i})=>`<line x1="${x(i)}" y1="${H-B}" x2="${x(i)}" y2="${H-B+5}" stroke="#9aa8ba"/><text x="${x(i)}" y="${H-14}" text-anchor="middle" font-size="11" fill="#60708c">${new Date(d.first+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',timeZone:'UTC'})}</text>`).join('');
  const lines=series.map(s=>`<path d="${pathFor(s.key)}" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`).join('');
- const points=series.map(s=>days.map((d,i)=>d[s.key]===null?'':`<circle cx="${x(i)}" cy="${y(d[s.key])}" r="2.2" fill="${s.color}"/>`).join('')).join('');
- const hoverWidth=days.length>1?plotW/(days.length-1):plotW,hoverZones=days.map((d,i)=>`<rect class="daily-hover-zone" data-index="${i}" x="${Math.max(L,x(i)-hoverWidth/2)}" y="${T}" width="${Math.min(hoverWidth,W-R-Math.max(L,x(i)-hoverWidth/2))}" height="${plotH}" fill="transparent" tabindex="0" aria-label="Queue wait details for ${d.date}"/>`).join('');
+ const points=series.map(s=>weeks.map((d,i)=>d[s.key]===null?'':`<circle cx="${x(i)}" cy="${y(d[s.key])}" r="2.2" fill="${s.color}"/>`).join('')).join('');
+ const hoverWidth=weeks.length>1?plotW/(weeks.length-1):plotW,hoverZones=weeks.map((d,i)=>`<rect class="daily-hover-zone" data-index="${i}" x="${Math.max(L,x(i)-hoverWidth/2)}" y="${T}" width="${Math.min(hoverWidth,W-R-Math.max(L,x(i)-hoverWidth/2))}" height="${plotH}" fill="transparent" tabindex="0" aria-label="Queue wait details for ${d.first} through ${d.last}"/>`).join('');
  const focusDots=series.map(s=>`<circle class="daily-focus-dot" data-key="${s.key}" r="5" fill="${s.color}" stroke="#fff" stroke-width="2" visibility="hidden" pointer-events="none"/>`).join('');
  const chart=document.getElementById('daily-wait-chart'),tooltip=document.getElementById('daily-wait-tooltip');
- chart.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily average queue wait by requested GPU count">${grid}<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#9aa8ba"/>${months}${lines}${points}<line id="daily-hover-line" x1="0" y1="${T}" x2="0" y2="${H-B}" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4" visibility="hidden" pointer-events="none"/>${focusDots}${hoverZones}<text x="15" y="${T+plotH/2}" transform="rotate(-90 15 ${T+plotH/2})" text-anchor="middle" font-size="11" fill="#60708c">Average wait</text></svg>`;
+ chart.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly average queue wait by requested GPU count">${grid}<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#9aa8ba"/>${months}${lines}${points}<line id="daily-hover-line" x1="0" y1="${T}" x2="0" y2="${H-B}" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4" visibility="hidden" pointer-events="none"/>${focusDots}${hoverZones}<text x="15" y="${T+plotH/2}" transform="rotate(-90 15 ${T+plotH/2})" text-anchor="middle" font-size="11" fill="#60708c">Average wait</text></svg>`;
  document.getElementById('daily-wait-legend').innerHTML=series.map(s=>`<span><i class="line-swatch" style="background:${s.color}"></i>${s.label}</span>`).join('');
  const svg=chart.querySelector('svg'),hoverLine=svg.querySelector('#daily-hover-line'),focusDotsByKey=Object.fromEntries([...svg.querySelectorAll('.daily-focus-dot')].map(el=>[el.dataset.key,el]));
- function showDay(index,clientX,clientY){const d=days[index],xx=x(index);hoverLine.setAttribute('x1',xx);hoverLine.setAttribute('x2',xx);hoverLine.setAttribute('visibility','visible');series.forEach(s=>{const dot=focusDotsByKey[s.key],value=d[s.key];if(value===null){dot.setAttribute('visibility','hidden')}else{dot.setAttribute('cx',xx);dot.setAttribute('cy',y(value));dot.setAttribute('visibility','visible')}});const dateLabel=new Date(d.date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});tooltip.innerHTML=`<div class="daily-tooltip-date">${dateLabel}</div>`+series.map(s=>{const value=d[s.key],count=d[s.key+'_count']||0;return `<div class="daily-tooltip-row"><i style="background:${s.color}"></i><span>${s.label}</span><b>${value===null?'—':durationLabel(value)}</b><small>${count?`${fmt.format(count)} job${count===1?'':'s'} started`:'No jobs started'}</small></div>`}).join('');tooltip.classList.add('show');const box=tooltip.getBoundingClientRect(),gap=14;tooltip.style.left=`${Math.max(8,Math.min(window.innerWidth-box.width-8,clientX+gap))}px`;tooltip.style.top=`${Math.max(8,Math.min(window.innerHeight-box.height-8,clientY+gap))}px`}
- function hideDay(){tooltip.classList.remove('show');hoverLine.setAttribute('visibility','hidden');Object.values(focusDotsByKey).forEach(dot=>dot.setAttribute('visibility','hidden'))}
- svg.querySelectorAll('.daily-hover-zone').forEach(zone=>{zone.addEventListener('pointerenter',e=>showDay(+zone.dataset.index,e.clientX,e.clientY));zone.addEventListener('pointermove',e=>showDay(+zone.dataset.index,e.clientX,e.clientY));zone.addEventListener('focus',()=>{const r=zone.getBoundingClientRect();showDay(+zone.dataset.index,r.left+r.width/2,r.top+r.height/2)});zone.addEventListener('blur',hideDay)});svg.addEventListener('pointerleave',hideDay)
+ function showWeek(index,clientX,clientY){const d=weeks[index],xx=x(index);hoverLine.setAttribute('x1',xx);hoverLine.setAttribute('x2',xx);hoverLine.setAttribute('visibility','visible');series.forEach(s=>{const dot=focusDotsByKey[s.key],value=d[s.key];if(value===null){dot.setAttribute('visibility','hidden')}else{dot.setAttribute('cx',xx);dot.setAttribute('cy',y(value));dot.setAttribute('visibility','visible')}});const dateFormat=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),dateLabel=dateFormat.formatRange(new Date(d.first+'T00:00:00Z'),new Date(d.last+'T00:00:00Z'));tooltip.innerHTML=`<div class="daily-tooltip-date">${dateLabel}</div>`+series.map(s=>{const value=d[s.key],count=d[s.key+'_count']||0;return `<div class="daily-tooltip-row"><i style="background:${s.color}"></i><span>${s.label}</span><b>${value===null?'—':durationLabel(value)}</b><small>${count?`${fmt.format(count)} job${count===1?'':'s'} started`:'No jobs started'}</small></div>`}).join('');tooltip.classList.add('show');const box=tooltip.getBoundingClientRect(),gap=14;tooltip.style.left=`${Math.max(8,Math.min(window.innerWidth-box.width-8,clientX+gap))}px`;tooltip.style.top=`${Math.max(8,Math.min(window.innerHeight-box.height-8,clientY+gap))}px`}
+ function hideWeek(){tooltip.classList.remove('show');hoverLine.setAttribute('visibility','hidden');Object.values(focusDotsByKey).forEach(dot=>dot.setAttribute('visibility','hidden'))}
+ svg.querySelectorAll('.daily-hover-zone').forEach(zone=>{zone.addEventListener('pointerenter',e=>showWeek(+zone.dataset.index,e.clientX,e.clientY));zone.addEventListener('pointermove',e=>showWeek(+zone.dataset.index,e.clientX,e.clientY));zone.addEventListener('focus',()=>{const r=zone.getBoundingClientRect();showWeek(+zone.dataset.index,r.left+r.width/2,r.top+r.height/2)});zone.addEventListener('blur',hideWeek)});svg.addEventListener('pointerleave',hideWeek)
 }
-renderDailyWait();
+renderWeeklyWait();
 
 function durationLabel(hours){if(hours===0)return '0';if(hours<1/60)return 'under 1 min';if(hours<1)return `${fmt.format(hours*60)} min`;if(hours<48)return `${fmt1.format(hours)} h`;return `${fmt1.format(hours/24)} d`}
 function renderDistribution(kind,target,metaTarget,barColor){const d=DATA.job_behavior[kind],max=Math.max(...d.buckets.map(x=>x.count));document.getElementById(metaTarget).innerHTML=`<span>${fmt.format(d.count)} jobs</span><span>Median ${durationLabel(d.median_hours)}</span><span>95th percentile ${durationLabel(d.p95_hours)}</span>`;document.getElementById(target).innerHTML=d.buckets.map(b=>{const height=max?b.count/max*100:0;return `<div class="dist-col"><div class="dist-plot"><div class="dist-value" style="bottom:calc(${height}% + 5px)">${fmt1.format(b.pct)}%</div><div class="dist-bar" title="${b.label}: ${fmt.format(b.count)} jobs (${fmt1.format(b.pct)}%)" style="height:${height}%;background:${barColor}"></div></div><div class="dist-label">${b.label}</div></div>`}).join('')}
