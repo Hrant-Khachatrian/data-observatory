@@ -1,0 +1,1771 @@
+{
+  "schema_version": 1,
+  "run_id": "leaderboard-001",
+  "generated_at": "2026-12-20T00:16:46.455Z",
+  "title": "Կարգին հաղորդում․ որքա՞ն լավ ես հիշում",
+  "source": {
+    "name": "Quiz.Mediamax.am",
+    "url": "https://quiz.mediamax.am/am/other/104/kargin-haxordum"
+  },
+  "methodology": {
+    "model_count": 31,
+    "question_count": 10,
+    "planned_requests": 310,
+    "questions_per_request": 1,
+    "prompt_style": "json",
+    "reasoning_policy": "lowest_available",
+    "text_only": true,
+    "images_included": false,
+    "answer_key_sent": false,
+    "scoring": "One point per correct option; invalid, missing, and failed answers score zero."
+  },
+  "questions": [
+    {
+      "number": 1,
+      "id": 679
+    },
+    {
+      "number": 2,
+      "id": 680
+    },
+    {
+      "number": 3,
+      "id": 681
+    },
+    {
+      "number": 4,
+      "id": 682
+    },
+    {
+      "number": 5,
+      "id": 683
+    },
+    {
+      "number": 6,
+      "id": 684
+    },
+    {
+      "number": 7,
+      "id": 685
+    },
+    {
+      "number": 8,
+      "id": 686
+    },
+    {
+      "number": 9,
+      "id": 687
+    },
+    {
+      "number": 10,
+      "id": 688
+    }
+  ],
+  "models": [
+    {
+      "rank": 1,
+      "model_id": "anthropic/claude-fable-5.2",
+      "model_name": "Claude Fable 5.2",
+      "family": "Anthropic",
+      "reasoning_mode": "low",
+      "score": 6,
+      "total": 10,
+      "accuracy": 0.6,
+      "valid_answers": 10,
+      "latency_ms_mean": 6863.8,
+      "cost": 0.1776,
+      "results": [
+        {
+          "question": 1,
+          "state": "correct"
+        },
+        {
+          "question": 2,
+          "state": "incorrect"
+        },
+        {
+          "question": 3,
+          "state": "incorrect"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "correct"
+        },
+        {
+          "question": 6,
+          "state": "correct"
+        },
+        {
+          "question": 7,
+          "state": "correct"
+        },
+        {
+          "question": 8,
+          "state": "incorrect"
+        },
+        {
+          "question": 9,
+          "state": "correct"
+        },
+        {
+          "question": 10,
+          "state": "correct"
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "model_id": "openai/gpt-6.3-astra",
+      "model_name": "GPT-6.3 Astra",
+      "family": "OpenAI",
+      "reasoning_mode": "low",
+      "score": 6,
+      "total": 10,
+      "accuracy": 0.6,
+      "valid_answers": 10,
+      "latency_ms_mean": 2137.1,
+      "cost": 0.03224,
+      "results": [
+        {
+          "question": 1,
+          "state": "correct"
+        },
+        {
+          "question": 2,
+          "state": "incorrect"
+        },
+        {
+          "question": 3,
+          "state": "correct"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "correct"
+        },
+        {
+          "question": 7,
+          "state": "correct"
+        },
+        {
+          "question": 8,
+          "state": "correct"
+        },
+        {
+          "question": 9,
+          "state": "correct"
+        },
+        {
+          "question": 10,
+          "state": "incorrect"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "model_id": "anthropic/claude-opus-5.5",
+      "model_name": "Claude Opus 5.5",
+      "family": "Anthropic",
+      "reasoning_mode": "low",
+      "score": 5,
+      "total": 10,
+      "accuracy": 0.5,
+      "valid_answers": 10,
+      "latency_ms_mean": 5940.2,
+      "cost": 0.05684,
+      "results": [
+        {
+          "question": 1,
+          "state": "correct"
+        },
+        {
+          "question": 2,
+          "state": "correct"
+        },
+        {
+          "question": 3,
+          "state": "correct"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "correct"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "correct"
+        },
+        {
+          "question": 9,
+          "state": "incorrect"
+        },
+        {
+          "question": 10,
+          "state": "incorrect"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "model_id": "baidu/ernie-5.5-flash-preview",
+      "model_name": "ERNIE-5.5-Flash-Preview",
+      "family": "Baidu",
+      "reasoning_mode": "none",
+      "score": 5,
+      "total": 10,
+      "accuracy": 0.5,
+      "valid_answers": 10,
+      "latency_ms_mean": 1123.9,
+      "cost": 0.000864,
+      "results": [
+        {
+          "question": 1,
+          "state": "correct"
+        },
+        {
+          "question": 2,
+          "state": "incorrect"
+        },
+        {
+          "question": 3,
+          "state": "correct"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "correct"
+        },
+        {
+          "question": 9,
+          "state": "correct"
+        },
+        {
+          "question": 10,
+          "state": "correct"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "model_id": "google/gemini-4-neon",
+      "model_name": "Gemini 4 Neon",
+      "family": "Google",
+      "reasoning_mode": "low",
+      "score": 5,
+      "total": 10,
+      "accuracy": 0.5,
+      "valid_answers": 10,
+      "latency_ms_mean": 8410.6,
+      "cost": 0.107247,
+      "results": [
+        {
+          "question": 1,
+          "state": "correct"
+        },
+        {
+          "question": 2,
+          "state": "incorrect"
+        },
+        {
+          "question": 3,
+          "state": "incorrect"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "correct"
+        },
+        {
+          "question": 6,
+          "state": "correct"
+        },
+        {
+          "question": 7,
+          "state": "correct"
+        },
+        {
+          "question": 8,
+          "state": "incorrect"
+        },
+        {
+          "question": 9,
+          "state": "correct"
+        },
+        {
+          "question": 10,
+          "state": "incorrect"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "model_id": "meta/muse-glimmer-1.5",
+      "model_name": "Muse Glimmer 1.5",
+      "family": "Meta",
+      "reasoning_mode": "low",
+      "score": 5,
+      "total": 10,
+      "accuracy": 0.5,
+      "valid_answers": 10,
+      "latency_ms_mean": 9155.1,
+      "cost": 0.00449282,
+      "results": [
+        {
+          "question": 1,
+          "state": "incorrect"
+        },
+        {
+          "question": 2,
+          "state": "correct"
+        },
+        {
+          "question": 3,
+          "state": "correct"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "correct"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "correct"
+        },
+        {
+          "question": 9,
+          "state": "incorrect"
+        },
+        {
+          "question": 10,
+          "state": "correct"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "model_id": "xiaomi/mimo-v2.6-pro",
+      "model_name": "MiMo-V2.6-Pro",
+      "family": "Xiaomi",
+      "reasoning_mode": "disabled",
+      "score": 5,
+      "total": 10,
+      "accuracy": 0.5,
+      "valid_answers": 10,
+      "latency_ms_mean": 935.4,
+      "cost": 0.00183526,
+      "results": [
+        {
+          "question": 1,
+          "state": "incorrect"
+        },
+        {
+          "question": 2,
+          "state": "correct"
+        },
+        {
+          "question": 3,
+          "state": "incorrect"
+        },
+        {
+          "question": 4,
+          "state": "correct"
+        },
+        {
+          "question": 5,
+          "state": "correct"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "correct"
+        },
+        {
+          "question": 8,
+          "state": "correct"
+        },
+        {
+          "question": 9,
+          "state": "incorrect"
+        },
+        {
+          "question": 10,
+          "state": "incorrect"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "model_id": "anthropic/claude-sonnet-5.5",
+      "model_name": "Claude Sonnet 5.5",
+      "family": "Anthropic",
+      "reasoning_mode": "low",
+      "score": 4,
+      "total": 10,
+      "accuracy": 0.4,
+      "valid_answers": 10,
+      "latency_ms_mean": 1363.1,
+      "cost": 0.01221,
+      "results": [
+        {
+          "question": 1,
+          "state": "correct"
+        },
+        {
+          "question": 2,
+          "state": "correct"
+        },
+        {
+          "question": 3,
+          "state": "correct"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "correct"
+        },
+        {
+          "question": 9,
+          "state": "incorrect"
+        },
+        {
+          "question": 10,
+          "state": "incorrect"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "model_id": "google/gemini-helium",
+      "model_name": "Gemini Helium",
+      "family": "Google",
+      "reasoning_mode": "minimal",
+      "score": 4,
+      "total": 10,
+      "accuracy": 0.4,
+      "valid_answers": 10,
+      "latency_ms_mean": 1315.9,
+      "cost": 0.0094485,
+      "results": [
+        {
+          "question": 1,
+          "state": "correct"
+        },
+        {
+          "question": 2,
+          "state": "incorrect"
+        },
+        {
+          "question": 3,
+          "state": "incorrect"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "correct"
+        },
+        {
+          "question": 6,
+          "state": "correct"
+        },
+        {
+          "question": 7,
+          "state": "correct"
+        },
+        {
+          "question": 8,
+          "state": "incorrect"
+        },
+        {
+          "question": 9,
+          "state": "incorrect"
+        },
+        {
+          "question": 10,
+          "state": "incorrect"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "model_id": "mistralai/mistral-5-flash",
+      "model_name": "Mistral 5 Flash",
+      "family": "Mistral",
+      "reasoning_mode": "low",
+      "score": 4,
+      "total": 10,
+      "accuracy": 0.4,
+      "valid_answers": 10,
+      "latency_ms_mean": 2222.3,
+      "cost": 0.0008763,
+      "results": [
+        {
+          "question": 1,
+          "state": "correct"
+        },
+        {
+          "question": 2,
+          "state": "incorrect"
+        },
+        {
+          "question": 3,
+          "state": "incorrect"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "correct"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "correct"
+        },
+        {
+          "question": 9,
+          "state": "incorrect"
+        },
+        {
+          "question": 10,
+          "state": "correct"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "model_id": "openai/gpt-6-luna",
+      "model_name": "GPT-6 Luna",
+      "family": "OpenAI",
+      "reasoning_mode": "none",
+      "score": 4,
+      "total": 10,
+      "accuracy": 0.4,
+      "valid_answers": 10,
+      "latency_ms_mean": 752.1,
+      "cost": 0.000349,
+      "results": [
+        {
+          "question": 1,
+          "state": "correct"
+        },
+        {
+          "question": 2,
+          "state": "correct"
+        },
+        {
+          "question": 3,
+          "state": "correct"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "incorrect"
+        },
+        {
+          "question": 9,
+          "state": "incorrect"
+        },
+        {
+          "question": 10,
+          "state": "correct"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "model_id": "qwen/qwen4-max",
+      "model_name": "Qwen4 Max",
+      "family": "Qwen",
+      "reasoning_mode": "none",
+      "score": 4,
+      "total": 10,
+      "accuracy": 0.4,
+      "valid_answers": 10,
+      "latency_ms_mean": 1800.8,
+      "cost": 0.00535515,
+      "results": [
+        {
+          "question": 1,
+          "state": "correct"
+        },
+        {
+          "question": 2,
+          "state": "correct"
+        },
+        {
+          "question": 3,
+          "state": "correct"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "correct"
+        },
+        {
+          "question": 9,
+          "state": "incorrect"
+        },
+        {
+          "question": 10,
+          "state": "incorrect"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "model_id": "tencent/hy4",
+      "model_name": "Hy4",
+      "family": "Tencent",
+      "reasoning_mode": "none",
+      "score": 4,
+      "total": 10,
+      "accuracy": 0.4,
+      "valid_answers": 10,
+      "latency_ms_mean": 1838.2,
+      "cost": 0.00152499,
+      "results": [
+        {
+          "question": 1,
+          "state": "incorrect"
+        },
+        {
+          "question": 2,
+          "state": "correct"
+        },
+        {
+          "question": 3,
+          "state": "incorrect"
+        },
+        {
+          "question": 4,
+          "state": "correct"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "correct"
+        },
+        {
+          "question": 9,
+          "state": "correct"
+        },
+        {
+          "question": 10,
+          "state": "incorrect"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "model_id": "thinkingmachines/inkling-2-mini",
+      "model_name": "Inkling 2 Mini",
+      "family": "Thinking Machines",
+      "reasoning_mode": "none",
+      "score": 4,
+      "total": 10,
+      "accuracy": 0.4,
+      "valid_answers": 10,
+      "latency_ms_mean": 857.3,
+      "cost": 0.00026539,
+      "results": [
+        {
+          "question": 1,
+          "state": "incorrect"
+        },
+        {
+          "question": 2,
+          "state": "incorrect"
+        },
+        {
+          "question": 3,
+          "state": "incorrect"
+        },
+        {
+          "question": 4,
+          "state": "correct"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "correct"
+        },
+        {
+          "question": 9,
+          "state": "correct"
+        },
+        {
+          "question": 10,
+          "state": "correct"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "model_id": "x-ai/grok-4.7",
+      "model_name": "Grok 4.7",
+      "family": "xAI",
+      "reasoning_mode": "low",
+      "score": 4,
+      "total": 10,
+      "accuracy": 0.4,
+      "valid_answers": 10,
+      "latency_ms_mean": 86752.1,
+      "cost": 0.166766,
+      "results": [
+        {
+          "question": 1,
+          "state": "incorrect"
+        },
+        {
+          "question": 2,
+          "state": "correct"
+        },
+        {
+          "question": 3,
+          "state": "correct"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "correct"
+        },
+        {
+          "question": 9,
+          "state": "incorrect"
+        },
+        {
+          "question": 10,
+          "state": "correct"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "model_id": "minimax/minimax-m4",
+      "model_name": "MiniMax M4",
+      "family": "MiniMax",
+      "reasoning_mode": "low",
+      "score": 4,
+      "total": 10,
+      "accuracy": 0.4,
+      "valid_answers": 8,
+      "latency_ms_mean": 3397,
+      "cost": 0.0214171,
+      "results": [
+        {
+          "question": 1,
+          "state": "correct"
+        },
+        {
+          "question": 2,
+          "state": "incorrect"
+        },
+        {
+          "question": 3,
+          "state": "incorrect"
+        },
+        {
+          "question": 4,
+          "state": "correct"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "invalid"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "correct"
+        },
+        {
+          "question": 9,
+          "state": "invalid"
+        },
+        {
+          "question": 10,
+          "state": "correct"
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "model_id": "bytedance-seed/seed-2-1-turbo",
+      "model_name": "Seed 2.1 Turbo",
+      "family": "ByteDance Seed",
+      "reasoning_mode": "disabled",
+      "score": 3,
+      "total": 10,
+      "accuracy": 0.3,
+      "valid_answers": 10,
+      "latency_ms_mean": 1864.6,
+      "cost": 0.002498,
+      "results": [
+        {
+          "question": 1,
+          "state": "correct"
+        },
+        {
+          "question": 2,
+          "state": "incorrect"
+        },
+        {
+          "question": 3,
+          "state": "incorrect"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "incorrect"
+        },
+        {
+          "question": 9,
+          "state": "correct"
+        },
+        {
+          "question": 10,
+          "state": "correct"
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "model_id": "deepseek/deepseek-v4.1-flash-1214",
+      "model_name": "DeepSeek V4.1 Flash 1214",
+      "family": "DeepSeek",
+      "reasoning_mode": "none",
+      "score": 3,
+      "total": 10,
+      "accuracy": 0.3,
+      "valid_answers": 10,
+      "latency_ms_mean": 819.3,
+      "cost": 0.00020896,
+      "results": [
+        {
+          "question": 1,
+          "state": "incorrect"
+        },
+        {
+          "question": 2,
+          "state": "correct"
+        },
+        {
+          "question": 3,
+          "state": "incorrect"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "correct"
+        },
+        {
+          "question": 9,
+          "state": "incorrect"
+        },
+        {
+          "question": 10,
+          "state": "correct"
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "model_id": "google/gemma-4-31b-it",
+      "model_name": "Gemma 4 31B",
+      "family": "Google",
+      "reasoning_mode": "disabled",
+      "score": 3,
+      "total": 10,
+      "accuracy": 0.3,
+      "valid_answers": 10,
+      "latency_ms_mean": 608.3,
+      "cost": 0.00047027,
+      "results": [
+        {
+          "question": 1,
+          "state": "correct"
+        },
+        {
+          "question": 2,
+          "state": "correct"
+        },
+        {
+          "question": 3,
+          "state": "correct"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "incorrect"
+        },
+        {
+          "question": 9,
+          "state": "incorrect"
+        },
+        {
+          "question": 10,
+          "state": "incorrect"
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "model_id": "inclusionai/ling-3.2-air",
+      "model_name": "Ling 3.2 Air",
+      "family": "InclusionAI",
+      "reasoning_mode": "disabled",
+      "score": 3,
+      "total": 10,
+      "accuracy": 0.3,
+      "valid_answers": 10,
+      "latency_ms_mean": 2270.4,
+      "cost": 0.001598,
+      "results": [
+        {
+          "question": 1,
+          "state": "correct"
+        },
+        {
+          "question": 2,
+          "state": "correct"
+        },
+        {
+          "question": 3,
+          "state": "incorrect"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "incorrect"
+        },
+        {
+          "question": 9,
+          "state": "correct"
+        },
+        {
+          "question": 10,
+          "state": "incorrect"
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "model_id": "kt/midm-k-3.0-pro",
+      "model_name": "Mi:dm K 3.0 Pro",
+      "family": "KT",
+      "reasoning_mode": "disabled",
+      "score": 3,
+      "total": 10,
+      "accuracy": 0.3,
+      "valid_answers": 10,
+      "latency_ms_mean": 842.2,
+      "cost": 0.000843,
+      "results": [
+        {
+          "question": 1,
+          "state": "incorrect"
+        },
+        {
+          "question": 2,
+          "state": "incorrect"
+        },
+        {
+          "question": 3,
+          "state": "incorrect"
+        },
+        {
+          "question": 4,
+          "state": "correct"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "correct"
+        },
+        {
+          "question": 7,
+          "state": "correct"
+        },
+        {
+          "question": 8,
+          "state": "incorrect"
+        },
+        {
+          "question": 9,
+          "state": "incorrect"
+        },
+        {
+          "question": 10,
+          "state": "incorrect"
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "model_id": "motif-technologies/motif-3",
+      "model_name": "Motif 3",
+      "family": "Motif Technologies",
+      "reasoning_mode": "disabled",
+      "score": 3,
+      "total": 10,
+      "accuracy": 0.3,
+      "valid_answers": 10,
+      "latency_ms_mean": 1032,
+      "cost": 0.0007389,
+      "results": [
+        {
+          "question": 1,
+          "state": "incorrect"
+        },
+        {
+          "question": 2,
+          "state": "incorrect"
+        },
+        {
+          "question": 3,
+          "state": "incorrect"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "correct"
+        },
+        {
+          "question": 7,
+          "state": "correct"
+        },
+        {
+          "question": 8,
+          "state": "incorrect"
+        },
+        {
+          "question": 9,
+          "state": "incorrect"
+        },
+        {
+          "question": 10,
+          "state": "correct"
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "model_id": "prime-intellect/intellect-4",
+      "model_name": "INTELLECT-4",
+      "family": "Prime Intellect",
+      "reasoning_mode": "low",
+      "score": 3,
+      "total": 10,
+      "accuracy": 0.3,
+      "valid_answers": 10,
+      "latency_ms_mean": 7703,
+      "cost": 0.0013512,
+      "results": [
+        {
+          "question": 1,
+          "state": "incorrect"
+        },
+        {
+          "question": 2,
+          "state": "correct"
+        },
+        {
+          "question": 3,
+          "state": "correct"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "incorrect"
+        },
+        {
+          "question": 9,
+          "state": "correct"
+        },
+        {
+          "question": 10,
+          "state": "incorrect"
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "model_id": "upstage/solar-pro4",
+      "model_name": "Solar Pro 4",
+      "family": "Upstage",
+      "reasoning_mode": "none",
+      "score": 3,
+      "total": 10,
+      "accuracy": 0.3,
+      "valid_answers": 10,
+      "latency_ms_mean": 1324.8,
+      "cost": 0.00085365,
+      "results": [
+        {
+          "question": 1,
+          "state": "correct"
+        },
+        {
+          "question": 2,
+          "state": "incorrect"
+        },
+        {
+          "question": 3,
+          "state": "incorrect"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "incorrect"
+        },
+        {
+          "question": 9,
+          "state": "correct"
+        },
+        {
+          "question": 10,
+          "state": "correct"
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "model_id": "reflection/beam-1.0-501b-a23b",
+      "model_name": "Beam 1.0 501B A23B",
+      "family": "Reflection",
+      "reasoning_mode": "low",
+      "score": 3,
+      "total": 10,
+      "accuracy": 0.3,
+      "valid_answers": 6,
+      "latency_ms_mean": 2784.5,
+      "cost": 0.01536636,
+      "results": [
+        {
+          "question": 1,
+          "state": "correct"
+        },
+        {
+          "question": 2,
+          "state": "incorrect"
+        },
+        {
+          "question": 3,
+          "state": "invalid"
+        },
+        {
+          "question": 4,
+          "state": "invalid"
+        },
+        {
+          "question": 5,
+          "state": "correct"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "correct"
+        },
+        {
+          "question": 8,
+          "state": "incorrect"
+        },
+        {
+          "question": 9,
+          "state": "invalid"
+        },
+        {
+          "question": 10,
+          "state": "invalid"
+        }
+      ]
+    },
+    {
+      "rank": 26,
+      "model_id": "moonshotai/kimi-k3.1-pro",
+      "model_name": "Kimi K3.1 Pro",
+      "family": "Moonshot AI",
+      "reasoning_mode": "none",
+      "score": 2,
+      "total": 10,
+      "accuracy": 0.2,
+      "valid_answers": 10,
+      "latency_ms_mean": 1274.4,
+      "cost": 0.00756042,
+      "results": [
+        {
+          "question": 1,
+          "state": "incorrect"
+        },
+        {
+          "question": 2,
+          "state": "incorrect"
+        },
+        {
+          "question": 3,
+          "state": "incorrect"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "incorrect"
+        },
+        {
+          "question": 9,
+          "state": "correct"
+        },
+        {
+          "question": 10,
+          "state": "correct"
+        }
+      ]
+    },
+    {
+      "rank": 26,
+      "model_id": "nvidia/nemotron-3.5-super-vl",
+      "model_name": "Nemotron 3.5 Super VL",
+      "family": "NVIDIA",
+      "reasoning_mode": "disabled",
+      "score": 2,
+      "total": 10,
+      "accuracy": 0.2,
+      "valid_answers": 10,
+      "latency_ms_mean": 411.9,
+      "cost": 0.00029503,
+      "results": [
+        {
+          "question": 1,
+          "state": "incorrect"
+        },
+        {
+          "question": 2,
+          "state": "incorrect"
+        },
+        {
+          "question": 3,
+          "state": "incorrect"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "incorrect"
+        },
+        {
+          "question": 9,
+          "state": "correct"
+        },
+        {
+          "question": 10,
+          "state": "correct"
+        }
+      ]
+    },
+    {
+      "rank": 26,
+      "model_id": "openai/gpt-6.2-sol-pro",
+      "model_name": "GPT-6.2 Sol Pro",
+      "family": "OpenAI",
+      "reasoning_mode": "low",
+      "score": 2,
+      "total": 10,
+      "accuracy": 0.2,
+      "valid_answers": 10,
+      "latency_ms_mean": 2774.6,
+      "cost": 0.037989,
+      "results": [
+        {
+          "question": 1,
+          "state": "correct"
+        },
+        {
+          "question": 2,
+          "state": "correct"
+        },
+        {
+          "question": 3,
+          "state": "incorrect"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "incorrect"
+        },
+        {
+          "question": 9,
+          "state": "incorrect"
+        },
+        {
+          "question": 10,
+          "state": "incorrect"
+        }
+      ]
+    },
+    {
+      "rank": 26,
+      "model_id": "qwen/qwen4-35b-a3b",
+      "model_name": "Qwen4 35B A3B",
+      "family": "Qwen",
+      "reasoning_mode": "none",
+      "score": 2,
+      "total": 10,
+      "accuracy": 0.2,
+      "valid_answers": 10,
+      "latency_ms_mean": 579.5,
+      "cost": 0.00019044,
+      "results": [
+        {
+          "question": 1,
+          "state": "incorrect"
+        },
+        {
+          "question": 2,
+          "state": "incorrect"
+        },
+        {
+          "question": 3,
+          "state": "correct"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "incorrect"
+        },
+        {
+          "question": 9,
+          "state": "correct"
+        },
+        {
+          "question": 10,
+          "state": "incorrect"
+        }
+      ]
+    },
+    {
+      "rank": 26,
+      "model_id": "z-ai/glm-5.4",
+      "model_name": "GLM 5.4",
+      "family": "Z.ai",
+      "reasoning_mode": "low",
+      "score": 2,
+      "total": 10,
+      "accuracy": 0.2,
+      "valid_answers": 10,
+      "latency_ms_mean": 1086.7,
+      "cost": 0.0063803,
+      "results": [
+        {
+          "question": 1,
+          "state": "incorrect"
+        },
+        {
+          "question": 2,
+          "state": "correct"
+        },
+        {
+          "question": 3,
+          "state": "incorrect"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "incorrect"
+        },
+        {
+          "question": 9,
+          "state": "correct"
+        },
+        {
+          "question": 10,
+          "state": "incorrect"
+        }
+      ]
+    },
+    {
+      "rank": 31,
+      "model_id": "stepfun/step-5",
+      "model_name": "Step 5",
+      "family": "StepFun",
+      "reasoning_mode": "low",
+      "score": 0,
+      "total": 10,
+      "accuracy": 0,
+      "valid_answers": 10,
+      "latency_ms_mean": 536.4,
+      "cost": 0.002383,
+      "results": [
+        {
+          "question": 1,
+          "state": "incorrect"
+        },
+        {
+          "question": 2,
+          "state": "incorrect"
+        },
+        {
+          "question": 3,
+          "state": "incorrect"
+        },
+        {
+          "question": 4,
+          "state": "incorrect"
+        },
+        {
+          "question": 5,
+          "state": "incorrect"
+        },
+        {
+          "question": 6,
+          "state": "incorrect"
+        },
+        {
+          "question": 7,
+          "state": "incorrect"
+        },
+        {
+          "question": 8,
+          "state": "incorrect"
+        },
+        {
+          "question": 9,
+          "state": "incorrect"
+        },
+        {
+          "question": 10,
+          "state": "incorrect"
+        }
+      ]
+    }
+  ]
+}
