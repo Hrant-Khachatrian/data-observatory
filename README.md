@@ -6,7 +6,7 @@ Random data reports by Hrant Khachatrian (and Codex).
 
 - **AI Papers** — a growing collection of research-paper presentations with examples, methods, and source-linked evidence
 
-- **Kargin Haxordum AI Leaderboard** — 31 language models compared on a 10-question Armenian text-only quiz, with question-level outcomes
+- **Կարգին Հաղորդում LLM Benchmark** — 31 language models compared on a 10-question Armenian text-only quiz, with question-level outcomes
 
 - **NISAR Acquisition Explorer** — individual L/S footprints, a draggable date range with daily histogram, coverage evidence and nearest-date candidates from October 10, 2026
 
@@ -22,7 +22,7 @@ The site is published with GitHub Pages at <https://hrant-khachatrian.github.io/
 
 - `AI-papers/` — paper presentation library; see its README for adding decks and rebuilding the index
 
-- `kargin-haxordum/` — Armenian quiz leaderboard and public model-by-question result matrix
+- `haghordum/` — Armenian quiz leaderboard and public model-by-question result matrix; the former `kargin-haxordum/` URL redirects here
 
 - `nisar/` — combined L/S acquisition explorer and coverage report
 - `nisar-lband/`, `nisar-sband/` — preserved metadata downloads and redirects from the original reports
